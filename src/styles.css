@@ -468,7 +468,8 @@ code {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   border: 1px solid #e5e7eb;
-  max-height: 450px;
+  height: calc(100vh - 200px);
+  min-height: 400px;
   display: flex;
   flex-direction: column;
 }
@@ -489,7 +490,7 @@ code {
 
 .enquiries-table tbody {
   display: block;
-  max-height: 350px;
+  flex: 1;
   overflow-y: auto;
   width: 100%;
 }
@@ -874,7 +875,8 @@ code {
   /* Table */
   .table-container {
     border-radius: 8px;
-    max-height: 400px;
+    height: calc(100vh - 180px);
+    min-height: 300px;
   }
 
   .enquiries-table thead {
@@ -882,23 +884,27 @@ code {
   }
 
   .enquiries-table tbody {
-    max-height: 350px;
+    flex: 1;
+    max-height: none;
   }
 
   .enquiries-table tbody tr {
     display: block;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     border: 1px solid #e5e7eb;
     border-radius: 8px;
-    padding: 12px;
+    padding: 10px;
     background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
   .enquiries-table td {
-    display: block;
+    display: flex;
+    align-items: flex-start;
     text-align: left;
-    padding: 8px 0;
+    padding: 6px 0;
     border-bottom: 1px solid #f3f4f6;
+    font-size: 12px;
   }
 
   .enquiries-table td:last-child {
@@ -911,21 +917,25 @@ code {
     font-weight: 600;
     color: #1e3a8a;
     display: inline-block;
-    width: 80px;
-    margin-right: 10px;
+    min-width: 70px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    font-size: 11px;
   }
 
   .action-buttons {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: row;
+    gap: 6px;
     width: 100%;
+    margin-top: 4px;
   }
 
   .view-btn,
   .delete-btn {
-    width: 100%;
-    padding: 10px 16px;
-    font-size: 13px;
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   /* Modal */
