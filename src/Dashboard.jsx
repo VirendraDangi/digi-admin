@@ -1,37 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import axios from './axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { FileText, Eye, Trash2, RefreshCw, Loader } from 'lucide-react';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
-
-// Setup axios interceptor to add JWT token to all requests
-axios.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('adminToken');
-    if (token) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
-
-// Setup axios interceptor to handle 401 errors
-axios.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('adminToken');
-      localStorage.removeItem('adminUsername');
-      window.location.href = '/';
-    }
-    return Promise.reject(error);
-  }
-);
 
 function Dashboard() {
   const [enquiries, setEnquiries] = useState([]);
@@ -123,7 +97,7 @@ function Dashboard() {
         <Sidebar activeMenu="enquiries" />
         <div className="dashboard-content">
           <div className="loading-container">
-            <div className="spinner"></div>
+            <Loader className="spinner-icon" size={40} />
             <p>Loading enquiries...</p>
           </div>
         </div>
@@ -156,10 +130,13 @@ function Dashboard() {
       <div className="dashboard-content">
         <div className="content-header">
           <div className="header-title">
-            <h1>📋 Enquiries Management</h1>
+            <h1><FileText size={28} style={{ display: 'inline', marginRight: '12px', verticalAlign: 'middle' }} />Enquiries Management</h1>
             <span className="enquiry-count">{enquiries.length} Total Enquiries</span>
           </div>
-          <button onClick={fetchEnquiries} className="refresh-btn">🔄 Refresh</button>
+          <button onClick={fetchEnquiries} className="refresh-btn">
+            <RefreshCw size={16} style={{ marginRight: '6px' }} />
+            Refresh
+          </button>
         </div>
 
         <div className="table-container">
@@ -189,15 +166,17 @@ function Dashboard() {
                       <div className="action-buttons">
                         <button 
                           onClick={() => openModal(enquiry)}
-                          className="view-btn"
+                          className="icon-btn view-btn"
+                          title="View Details"
                         >
-                          View Details
+                          <Eye size={16} />
                         </button>
                         <button 
                           onClick={() => handleDelete(enquiry.id)}
-                          className="delete-btn"
+                          className="icon-btn delete-btn"
+                          title="Delete"
                         >
-                          Delete
+                          <Trash2 size={16} />
                         </button>
                       </div>
                     </td>

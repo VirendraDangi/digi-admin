@@ -1,12 +1,33 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { MessageSquare, Briefcase, FileText } from 'lucide-react';
 
 function Sidebar({ activeMenu }) {
+  const navigate = useNavigate();
+
   return (
     <aside className="sidebar">
       <div className="sidebar-menu">
-        <div className={`sidebar-item ${activeMenu === 'enquiries' ? 'active' : ''}`}>
-          <span className="sidebar-icon">📋</span>
+        <div 
+          className={`sidebar-item ${activeMenu === 'enquiries' ? 'active' : ''}`}
+          onClick={() => navigate('/dashboard')}
+        >
+          <MessageSquare size={18} className="sidebar-icon" />
           <span className="sidebar-text">Enquiries</span>
+        </div>
+        <div 
+          className={`sidebar-item ${activeMenu === 'jobs' ? 'active' : ''}`}
+          onClick={() => navigate('/jobs')}
+        >
+          <Briefcase size={18} className="sidebar-icon" />
+          <span className="sidebar-text">Jobs</span>
+        </div>
+        <div 
+          className={`sidebar-item ${activeMenu === 'applications' ? 'active' : ''}`}
+          onClick={() => navigate('/applications')}
+        >
+          <FileText size={18} className="sidebar-icon" />
+          <span className="sidebar-text">Applications</span>
         </div>
       </div>
     </aside>
