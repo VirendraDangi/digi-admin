@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MessageSquare, Briefcase, FileText } from 'lucide-react';
+import { MessageSquare, Briefcase, FileText, Mail } from 'lucide-react';
 
 function Sidebar({ activeMenu }) {
   const navigate = useNavigate();
@@ -28,6 +28,13 @@ function Sidebar({ activeMenu }) {
         >
           <FileText size={18} className="sidebar-icon" />
           <span className="sidebar-text">Applications</span>
+        </div>
+        <div 
+          className={`sidebar-item ${activeMenu === 'messages' ? 'active' : ''}`}
+          onClick={() => navigate('/messages')}
+        >
+          <Mail size={18} className="sidebar-icon" />
+          <span className="sidebar-text">Messages</span>
         </div>
       </div>
     </aside>
