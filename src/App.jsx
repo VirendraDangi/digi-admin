@@ -4,6 +4,7 @@ import Login from './Login';
 import Dashboard from './Dashboard';
 import Jobs from './Jobs';
 import JobApplications from './JobApplications';
+import Messages from './Messages';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -12,11 +13,23 @@ function App() {
     // Check if user is authenticated on mount
     const token = localStorage.getItem('adminToken');
     setIsAuthenticated(!!token);
+
+    // Listen for storage changes (when token is stored from another component)
+    const handleStorageChange = (e) => {
+      if (e.key === 'adminToken') {
+        setIsAuthenticated(!!e.newValue);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   // Protected Route Component
   const ProtectedRoute = ({ children }) => {
-    return isAuthenticated ? children : <Navigate to="/" replace />;
+    // Check token directly from localStorage to avoid state issues
+    const token = localStorage.getItem('adminToken');
+    return token ? children : <Navigate to="/" replace />;
   };
 
   return (
@@ -39,6 +52,11 @@ function App() {
           <Route path="/applications" element={
             <ProtectedRoute>
               <JobApplications />
+            </ProtectedRoute>
+          } />
+          <Route path="/messages" element={
+            <ProtectedRoute>
+              <Messages />
             </ProtectedRoute>
           } />
         </Routes>

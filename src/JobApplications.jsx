@@ -238,7 +238,7 @@ function JobApplications() {
                     <td data-label="ID">{app.id}</td>
                     <td data-label="Name">{app.full_name}</td>
                     <td data-label="Job Title">{app.job_title || 'N/A'}</td>
-                    <td data-label="Email">{app.email}</td>
+                    <td data-label="Email" style={{overflowWrap:"break-word"}}>{app.email}</td>
                     <td data-label="Phone">{app.phone}</td>
                     <td data-label="Status">{getStatusBadge(app.status)}</td>
                     <td data-label="Actions">

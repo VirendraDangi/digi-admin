@@ -43,13 +43,20 @@ code {
   right: -50%;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
   animation: float 20s infinite ease-in-out;
 }
 
 @keyframes float {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-20px, 20px); }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-20px, 20px);
+  }
 }
 
 .login-box {
@@ -290,6 +297,7 @@ code {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -578,12 +586,29 @@ code {
   letter-spacing: 0.5px;
 }
 
+.enquiries-table thead tr th:last-child{
+  position: relative;
+    left: 3rem;
+}
+
+
+/* .enquiries-table tr th:first-child{
+  padding-right: 0;
+width: 4rem;
+} */
+
+
 .enquiries-table td {
   padding: 12px 16px;
   border-bottom: 1px solid #f3f4f6;
   color: #374151;
   font-size: 13px;
 }
+
+/* .enquiries-table tr .col-id:first-child{
+   padding-right: 0;
+   width  :4rem;
+} */
 
 .enquiries-table tbody tr {
   transition: all 0.2s;
@@ -602,7 +627,9 @@ code {
   gap: 8px;
   justify-content: center;
   align-items: center;
-}/* Icon-only buttons */
+}
+
+/* Icon-only buttons */
 .icon-btn {
   background: transparent !important;
   border: none !important;
@@ -712,8 +739,13 @@ code {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .error-container h2 {
@@ -917,7 +949,7 @@ code {
   font-size: 13px;
   transition: all 0.3s;
   font-weight: 600;
- 
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1076,6 +1108,7 @@ code {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 768px) {
+
   /* Login Page */
   .login-box {
     margin: 10px;
@@ -1271,7 +1304,9 @@ code {
   .action-buttons {
     flex-direction: row;
     gap: 6px;
-    width: 100%;
+    position: relative;
+        bottom: 0.66rem;
+    width: fit-content;
     margin-top: 4px;
   }
 
@@ -1301,7 +1336,7 @@ code {
     padding: 10px 18px;
   }
 
-  .content-header > div:first-child {
+  .content-header>div:first-child {
     flex-direction: row;
     gap: 10px;
   }
@@ -1345,6 +1380,538 @@ code {
 
   .modal-header h2 {
     font-size: 18px;
+  }
+
+  /* ==================== MESSAGES TABLE RESPONSIVE STYLING ==================== */
+  .messages-table-container {
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 0.0625rem solid #e5e7eb;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100vh - 12.5rem);
+  }
+
+  .messages-table {
+    width: 100%;
+    border-collapse: collapse;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    table-layout: fixed;
+  }
+
+  .messages-table thead {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .messages-table tbody {
+    display: block;
+    flex: 1;
+    overflow-y: scroll;
+    overflow-x: auto;
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+  }
+
+  .messages-table tbody::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.625rem;
+  }
+
+  .messages-table tbody::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 0.625rem;
+    margin: 0.25rem;
+  }
+
+  .messages-table tbody::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    border-radius: 0.625rem;
+    border: 0.125rem solid #f1f5f9;
+  }
+
+  .messages-table tbody::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  }
+
+  .messages-table tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-bottom: 0.0625rem solid #f3f4f6;
+    transition: all 0.2s;
+  }
+
+  .messages-table tbody tr:hover {
+    background: #f9fafb;
+  }
+
+  .messages-table th {
+    padding: 0.875rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .messages-table td {
+    padding: 0.875rem 0.75rem;
+    color: #374151;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+
+  /* Allow email column to wrap text */
+  .messages-table .col-email {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+    vertical-align: top;
+  }
+
+  /* Column definitions for Desktop - 6 columns (removed date) */
+  .messages-table .col-id {
+    /* width: 3.5%; */
+    min-width: 2.5rem;
+  }
+
+  .messages-table td.col-id {
+
+    padding-right: 0.125rem !important;
+    padding-left: 0.75rem !important;
+  }
+
+  .messages-table th.col-id {
+    padding-right: 0.125rem;
+    padding-left: 0.71rem;
+  }
+
+  .messages-table .col-name {
+    /* width: 15.5%; */
+    min-width: 7.5rem;
+  }
+
+  .messages-table td.col-name {
+    padding-right: 0.625rem !important;
+    padding-left: 0.125rem !important;
+  }
+
+  .messages-table th.col-name {
+    padding-right: 0.625rem;
+    padding-left: 0.125rem;
+  }
+
+  .messages-table .col-email {
+    width: 29%;
+    min-width: 13.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .messages-table td.col-email {
+    padding-right: 0.9375rem !important;
+  }
+
+  .messages-table .col-subject {
+    width: 30%;
+    min-width: 12.5rem;
+  }
+
+  .messages-table td.col-subject {
+    padding-right: 0.625rem !important;
+  }
+
+  .messages-table .col-type {
+    width: 13%;
+    min-width: 6.25rem;
+    text-align: center;
+  }
+
+  .messages-table td.col-type {
+    /* padding-left: 0.5rem !important; */
+    position: relative;
+    right: 1.27rem;
+    padding-right: 6.5rem !important;
+  }
+
+  .messages-table .col-actions {
+    /* width: 9%; */
+    position: relative;
+    right: 1rem;
+    min-width: 5.3125rem;
+    text-align: center;
+  }
+
+  .subject-text {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* Email column specific wrapping behavior */
+  .messages-table td.col-email {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    vertical-align: top;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .messages-table th.col-email {
+    vertical-align: middle;
+  }
+
+  /* ==================== LAPTOP RESPONSIVE (1025px to 1440px) ==================== */
+  @media (min-width: 1025px) and (max-width: 1440px) {
+    .messages-table .col-id {
+      width: 3.5%;
+      min-width: 2.5rem;
+    }
+
+    .messages-table td.col-id {
+      padding-right: 0.125rem !important;
+      padding-left: 0.625rem !important;
+    }
+
+    .messages-table th.col-id {
+      padding-right: 0.125rem;
+      padding-left: 0.625rem;
+    }
+
+    .messages-table .col-name {
+      width: 15.5%;
+      min-width: 6.875rem;
+    }
+
+    .messages-table td.col-name {
+      padding-right: 0.5rem !important;
+      padding-left: 0.125rem !important;
+    }
+
+    .messages-table th.col-name {
+      padding-right: 0.5rem;
+      padding-left: 0.125rem;
+    }
+
+    .messages-table .col-email {
+      width: 28%;
+      min-width: 12.5rem;
+    }
+
+    .messages-table td.col-email {
+      padding-right: 0.75rem !important;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+
+    .messages-table .col-subject {
+      width: 31%;
+      min-width: 11.25rem;
+    }
+
+    .messages-table td.col-subject {
+      padding-right: 0.5rem !important;
+    }
+
+    .messages-table .col-type {
+      width: 13%;
+      min-width: 5.9375rem;
+      text-align: center;
+    }
+
+    .messages-table td.col-type {
+      padding-left: 0.375rem !important;
+      padding-right: 0.375rem !important;
+    }
+
+    .messages-table .col-actions {
+      width: 9%;
+      min-width: 4.6875rem;
+      text-align: center;
+    }
+
+    .messages-table td.col-actions {
+      padding-left: 0.375rem !important;
+    }
+
+    .messages-table th,
+    .messages-table td {
+      padding: 0.75rem 0.625rem;
+      font-size: 0.75rem;
+    }
+
+    .messages-table th {
+      font-size: 0.625rem;
+    }
+  }
+
+  /* Messages table mobile styles - matching JobApplications pattern */
+  @media (max-width: 768px) {
+
+    /* Hide table header on mobile */
+    .messages-table thead {
+      display: none;
+    }
+
+    .messages-table tbody {
+      display: block;
+      flex: 1;
+      /* display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 1rem;
+      width: fit-content; */
+      max-height: none;
+    }
+
+    .messages-table tbody tr {
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .messages-table td {
+      display: flex;
+      align-items: flex-start;
+      text-align: left;
+      padding: 6px 0 !important;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .messages-table td:last-child {
+      border-bottom: none;
+      padding-top: 12px !important;
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .messages-table td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #1e3a8a;
+      display: inline-block;
+      min-width: 70px;
+      max-width: 70px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .messages-table td:last-child::before {
+      display: block;
+      margin-bottom: 8px;
+      margin-right: 0;
+      width: 100%;
+    }
+
+    /* Ensure values take remaining space and wrap */
+    .messages-table td>*:not(.action-buttons) {
+      flex: 1;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .messages-table .subject-text {
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    .messages-table .action-buttons {
+      display: flex !important;
+      flex-direction: row !important;
+      gap: 8px !important;
+      /* width: 100% !important; */
+      width: 9rem;
+      margin: 0 !important;
+    }
+
+    .messages-table .icon-btn {
+      flex: 1 !important;
+      padding: 10px 12px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      border-radius: 6px !important;
+      font-weight: 500 !important;
+      min-height: 40px !important;
+      cursor: pointer !important;
+      box-sizing: border-box !important;
+    }
+
+    .messages-table .icon-btn svg {
+      width: 16px !important;
+      height: 16px !important;
+      flex-shrink: 0 !important;
+    }
+
+    .messages-table .icon-btn.view-btn {
+      background: #eff6ff !important;
+      color: #3b82f6 !important;
+      border: 1px solid #3b82f6 !important;
+    }
+
+    .messages-table .icon-btn.view-btn:hover {
+      background: #dbeafe !important;
+    }
+
+    .messages-table .icon-btn.delete-btn {
+      background: #fef2f2 !important;
+      color: #ef4444 !important;
+      border: 1px solid #ef4444 !important;
+    }
+
+    .messages-table .icon-btn.delete-btn:hover {
+      background: #fee2e2 !important;
+    }
+
+    /* Remove any conflicting padding */
+    .messages-table .col-id,
+    .messages-table .col-name,
+    .messages-table .col-email,
+    .messages-table .col-subject,
+    .messages-table .col-type,
+    .messages-table .col-actions {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    /* Fix header layout for Messages page on mobile */
+    .content-header>div:last-child {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .filter-container {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .filter-container select {
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 100px;
+      max-width: 120px;
+    }
+
+    .refresh-btn {
+      flex: 1;
+      padding: 10px 48px;
+      font-size: 13px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+
+    .messages-table td {
+      padding: 0.4375rem 0 !important;
+      font-size: 0.6875rem;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .messages-table td::before {
+      min-width: 4rem;
+      max-width: 4rem;
+      margin-right: 0.5rem;
+      font-size: 0.6875rem;
+    }
+
+    .messages-table td.col-type {
+      align-items: center;
+    }
+
+    .messages-table td:last-child {
+      flex-direction: row;
+      align-items: flex-start;
+      padding-top: 0.625rem !important;
+    }
+
+    .messages-table td:last-child::before {
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      margin-right: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .messages-table .action-buttons {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .messages-table .icon-btn {
+      padding: 0.625rem 0.875rem !important;
+      flex: 1;
+      font-size: 0.8125rem !important;
+      min-height: 2.5rem;
+    }
+
+    .messages-table .icon-btn svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+
+    .refresh-btn {
+      padding: 0.625rem 0.875rem;
+      font-size: 0.8125rem;
+    }
+
+    .content-header>div {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .refresh-btn,
+    .filter-container {
+      width: 100%;
+    }
   }
 
   .modal-body {
