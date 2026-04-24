@@ -5,6 +5,7 @@ import Dashboard from './Dashboard';
 import Jobs from './Jobs';
 import JobApplications from './JobApplications';
 import Messages from './Messages';
+import LmsLeads from './LmsLeads';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -57,6 +58,11 @@ function App() {
           <Route path="/messages" element={
             <ProtectedRoute>
               <Messages />
+            </ProtectedRoute>
+          } />
+          <Route path="/lms-leads" element={
+            <ProtectedRoute>
+              <LmsLeads />
             </ProtectedRoute>
           } />
         </Routes>
