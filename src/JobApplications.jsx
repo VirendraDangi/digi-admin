@@ -27,7 +27,7 @@ function JobApplications() {
   const fetchApplications = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('https://backoffice.questdigiflex.com/api/admin/applications');
+      const response = await axios.get('/api/admin/applications');
       setApplications(response.data.data);
       setError(null);
     } catch (err) {
@@ -89,7 +89,7 @@ function JobApplications() {
   const handleStatusChange = async (id, newStatus) => {
     try {
       const response = await axios.patch(
-        `https://backoffice.questdigiflex.com/api/admin/applications/${id}/status`,
+        `/api/admin/applications/${id}/status`,
         { status: newStatus }
       );
       
@@ -115,7 +115,7 @@ function JobApplications() {
     try {
       const token = localStorage.getItem('adminToken');
       const response = await axios.get(
-        `https://backoffice.questdigiflex.com/api/admin/applications/${id}/resume`,
+        `/api/admin/applications/${id}/resume`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }

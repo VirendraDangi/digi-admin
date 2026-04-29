@@ -90,7 +90,7 @@ function Navbar({ onLogout, adminUsername }) {
 
     try {
       setLoading(true);
-      const response = await axios.post('http://localhost:9001/api/admin/reset-password', {
+      const response = await axios.post('/api/admin/reset-password', {
         currentPassword: passwordData.currentPassword,
         newPassword: passwordData.newPassword
       });

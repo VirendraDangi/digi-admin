@@ -21,7 +21,7 @@ function Login() {
       console.log('Sending request to backend...');
       const response = await axios({
         method: 'post',
-        url: 'https://backoffice.questdigiflex.com/api/admin/login',
+        url: '/api/admin/login',
         data: {
           username,
           password

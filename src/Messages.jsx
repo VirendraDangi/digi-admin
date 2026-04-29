@@ -31,12 +31,8 @@ function Messages() {
     try {
       setLoading(true);
         const url = type === 'all' 
-          ? 'https://backoffice.questdigiflex.com/api/admin/messages'
-          : `https://backoffice.questdigiflex.com/api/admin/messages?inquiryType=${type}`;
-
-      // const url = type === 'all'
-      //   ? 'http://localhost:9001/api/admin/messages'
-      //   : `http://localhost:9001/api/admin/messages?inquiryType=${type}`;
+          ? '/api/admin/messages'
+          : `/api/admin/messages?inquiryType=${type}`;
 
 
 
@@ -106,12 +102,8 @@ function Messages() {
 
     try {
         const response = await axios.delete(
-          `https://backoffice.questdigiflex.com/api/admin/messages/${id}`
+          `/api/admin/messages/${id}`
         );
-
-      // const response = await axios.delete(
-      //   `http://localhost:9001/api/admin/messages/${id}`
-      // );
 
       if (response.data.success) {
         setMessages(messages.filter(msg => msg.id !== id));

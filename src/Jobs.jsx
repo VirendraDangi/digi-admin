@@ -38,7 +38,7 @@ function Jobs() {
   const fetchJobs = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('https://backoffice.questdigiflex.com/api/admin/jobs');
+      const response = await axios.get('/api/admin/jobs');
       setJobs(response.data.data);
       setError(null);
     } catch (err) {
@@ -105,7 +105,7 @@ function Jobs() {
       if (editingJob) {
         // Update existing job
         const response = await axios.put(
-          `https://backoffice.questdigiflex.com/api/admin/jobs/${editingJob.id}`,
+          `/api/admin/jobs/${editingJob.id}`,
           formData
         );
         
@@ -122,7 +122,7 @@ function Jobs() {
       } else {
         // Create new job
         const response = await axios.post(
-          'https://backoffice.questdigiflex.com/api/admin/jobs',
+          '/api/admin/jobs',
           formData
         );
         
@@ -147,7 +147,7 @@ function Jobs() {
   const handleToggleActive = async (id) => {
     try {
       const response = await axios.patch(
-        `https://backoffice.questdigiflex.com/api/admin/jobs/${id}/toggle`
+        `/api/admin/jobs/${id}/toggle`
       );
       
       if (response.data.success) {
@@ -175,7 +175,7 @@ function Jobs() {
 
     try {
       const response = await axios.delete(
-        `https://backoffice.questdigiflex.com/api/admin/jobs/${id}`
+        `/api/admin/jobs/${id}`
       );
       
       if (response.data.success) {
