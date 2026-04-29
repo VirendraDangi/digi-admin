@@ -1,12 +1,7 @@
 import axios from 'axios';
 
-// Create axios instance with base URL from environment variable
-const instance = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL || 'https://backoffice.questdigiflex.com'
-});
-
 // Setup axios interceptor to add JWT token to all requests
-instance.interceptors.request.use(
+axios.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('adminToken');
     if (token) {
@@ -20,7 +15,7 @@ instance.interceptors.request.use(
 );
 
 // Setup axios interceptor to handle 401 errors
-instance.interceptors.response.use(
+axios.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
@@ -32,4 +27,4 @@ instance.interceptors.response.use(
   }
 );
 
-export default instance;
+export default axios;
