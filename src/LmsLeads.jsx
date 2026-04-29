@@ -17,7 +17,7 @@ function LmsLeads() {
   const fetchLeads = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('https://backoffice.questdigiflex.com/api/admin/lms-leads');
+      const response = await axios.get('/api/admin/lms-leads');
       if (response.data.success) {
         setLeads(response.data.data);
       }
@@ -35,7 +35,7 @@ function LmsLeads() {
     }
 
     try {
-      const response = await axios.delete(`https://backoffice.questdigiflex.com/api/admin/lms-leads/${id}`);
+      const response = await axios.delete(`/api/admin/lms-leads/${id}`);
       if (response.data.success) {
         toast.success('Lead deleted successfully');
         fetchLeads();
@@ -48,7 +48,7 @@ function LmsLeads() {
 
   const handleStatusChange = async (id, newStatus) => {
     try {
-      const response = await axios.patch(`https://backoffice.questdigiflex.com/api/admin/lms-leads/${id}/status`, {
+      const response = await axios.patch(`/api/admin/lms-leads/${id}/status`, {
         status: newStatus
       });
       if (response.data.success) {
