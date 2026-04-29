@@ -28,7 +28,7 @@ function Dashboard() {
   const fetchEnquiries = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('https://backoffice.questdigiflex.com/api/admin/enquiries');
+      const response = await axios.get('/api/admin/enquiries');
       setEnquiries(response.data.data);
       setError(null);
     } catch (err) {
@@ -71,7 +71,7 @@ function Dashboard() {
     }
 
     try {
-      const response = await axios.delete(`https://backoffice.questdigiflex.com/api/admin/enquiries/${id}`);
+      const response = await axios.delete(`/api/admin/enquiries/${id}`);
       
       if (response.data.success) {
         // Remove from local state

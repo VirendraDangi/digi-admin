@@ -146,7 +146,7 @@ function JobApplications() {
 
     try {
       const response = await axios.delete(
-        `https://backoffice.questdigiflex.com/api/admin/applications/${id}`
+        `/api/admin/applications/${id}`
       );
       
       if (response.data.success) {

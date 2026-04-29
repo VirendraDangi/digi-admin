@@ -118,7 +118,7 @@ function LmsLeads() {
           <div className="header-title">
             <h1>
               <GraduationCap size={28} style={{ display: 'inline', marginRight: '12px', verticalAlign: 'middle' }} />
-              LMS Demo Requests
+              LMS Requests
             </h1>
             <span className="enquiry-count">{leads.length} Total Leads</span>
           </div>
